@@ -1,0 +1,60 @@
+name: Problème de classement ou de points
+description: Une erreur dans un classement, un nombre de points ou un résultat de course
+title: "[Classement] "
+labels: ["classement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de signaler cette erreur.
+        **Ce ticket est public.** Pour protéger les coureurs, indique plutôt un numéro de dossard ou des initiales que le nom complet, et n'écris ni e-mail, ni téléphone, ni adresse.
+  - type: input
+    id: race
+    attributes:
+      label: Course concernée
+      description: Le nom de la course et sa date.
+      placeholder: "ex. Corrida de ... , 12 octobre"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Quel est le problème ?
+      options:
+        - Un temps ou un résultat est faux
+        - Un nombre de points est faux
+        - Une position dans le classement est fausse
+        - Un coureur est dans la mauvaise catégorie
+        - Un coureur est absent ou en double
+        - Autre
+    validations:
+      required: true
+  - type: input
+    id: runner
+    attributes:
+      label: Coureur concerné
+      description: Numéro de dossard ou initiales.
+      placeholder: "ex. dossard 123"
+  - type: input
+    id: category
+    attributes:
+      label: Catégorie
+      placeholder: "ex. Seniors hommes"
+  - type: textarea
+    id: shown
+    attributes:
+      label: Ce qui est affiché dans l'application
+      description: Le temps, les points ou la position que tu vois.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ce qui devrait être affiché
+      description: Si tu peux, indique la source (résultats officiels de la course, par exemple).
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Autre chose à ajouter ?
