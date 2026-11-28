@@ -12,10 +12,10 @@ body:
     id: version
     attributes:
       label: Version de l'application
-      description: Le code qui s'affiche dans l'appli.
+      description: Le code qui s'affiche dans l'appli. Tu peux laisser vide si tu ne le trouves pas.
       placeholder: "ex. a1b2c3d"
     validations:
-      required: true
+      required: false
   - type: textarea
     id: what-happened
     attributes:
