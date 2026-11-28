@@ -1,0 +1,62 @@
+name: Signaler un bug
+description: Quelque chose ne fonctionne pas dans l'application ACRHO Challenge
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de prendre le temps de signaler ce problème.
+        **Ce ticket est public.** N'écris aucune donnée personnelle (e-mail, téléphone, adresse) et ne joins pas de capture qui montre les noms ou les résultats d'autres coureurs.
+  - type: input
+    id: version
+    attributes:
+      label: Version de l'application
+      description: Le code qui s'affiche dans l'appli.
+      placeholder: "ex. a1b2c3d"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Que s'est-il passé ?
+      description: Décris le problème avec tes mots.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Comment le reproduire
+      description: Les étapes, une par ligne, jusqu'au problème.
+      placeholder: |
+        1. Ouvrir la page des résultats
+        2. Choisir la course ...
+        3. Cliquer sur ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ce que tu attendais
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Où as-tu rencontré le problème ?
+      options:
+        - Ordinateur
+        - Téléphone ou tablette
+        - Je ne sais pas
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Appareil et navigateur
+      placeholder: "ex. Android, Chrome"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Autre chose à ajouter ?
+      description: Une capture d'écran peut aider, tant qu'elle ne montre aucune donnée personnelle.
