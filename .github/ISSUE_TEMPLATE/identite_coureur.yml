@@ -1,0 +1,58 @@
+name: Erreur sur un coureur (nom, club, sexe, catégorie)
+description: Une information fausse sur un coureur dans l'application
+title: "[Coureur] "
+labels: ["coureur"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de signaler cette erreur.
+        **Ce ticket est public.** Il concerne des informations sur une personne : n'écris que le strict nécessaire. Si le coureur n'est pas toi, évite son nom complet et indique son numéro de dossard ou ses initiales.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Qu'est-ce qui est faux ?
+      options:
+        - Le nom ou le prénom
+        - Le club
+        - Le sexe
+        - La catégorie
+        - Plusieurs informations
+        - Un coureur en double
+    validations:
+      required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: Qui est concerné ?
+      options:
+        - Moi
+        - Un autre coureur
+    validations:
+      required: true
+  - type: input
+    id: runner
+    attributes:
+      label: Coureur concerné
+      description: Numéro de dossard ou initiales. Si c'est toi, tu peux aussi indiquer la course où tu as couru.
+      placeholder: "ex. dossard 123, course du 12 octobre"
+    validations:
+      required: true
+  - type: textarea
+    id: shown
+    attributes:
+      label: Ce qui est affiché dans l'application
+      description: La valeur fausse que tu vois, sans écrire d'autres informations personnelles.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ce qui devrait être affiché
+      description: La valeur correcte. Si le coureur n'est pas toi, mieux vaut ne pas l'écrire en entier ici, on te recontactera.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Autre chose à ajouter ?
